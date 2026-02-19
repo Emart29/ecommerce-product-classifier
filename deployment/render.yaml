@@ -1,0 +1,24 @@
+services:
+  # Python FastAPI API
+  - type: web
+    name: product-classifier-api
+    runtime: docker
+    plan: standard
+    envVars:
+      - key: MODEL_VERSION
+        value: 1.0.0
+      - key: ENABLE_DRIFT_DETECTION
+        value: true
+
+  # React Frontend (Static)
+  - type: web
+    name: product-classifier-dashboard
+    runtime: static
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishDir: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: product-classifier-api
+          type: web
+          property: host

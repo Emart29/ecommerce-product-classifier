@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+env/
+venv/
+.venv/
+*.pyc
+
+# Data & models
+data/
+predictions.db
+
+# Frontend builds
+frontend/dist/
+frontend/node_modules/
+
+# Logs
+logs/
+*.log
