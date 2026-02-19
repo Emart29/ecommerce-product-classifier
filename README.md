@@ -20,7 +20,8 @@
 
 This project is an end-to-end, production-grade Machine Learning platform that classifies e-commerce product listings into **19 distinct categories**. It combines a fine-tuned DistilBERT model with a high-performance FastAPI backend, real-time data drift detection via Evidently AI, and an interactive React analytics dashboard — all containerized and deployable out of the box.
 
-```
+## System Architecture
+```mermaid
 graph TD
     User((User)) -->|HTTP POST| API[FastAPI Backend]
     API -->|Inference| Model[DistilBERT Classifier]
