@@ -1,54 +1,26 @@
-# 🚀 E-Commerce Product Classifier (Production-Ready)
+<div align="center">
 
-[![CI/CD Pipeline](https://github.com/Emart29/ecommerce-product-classifier/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/Emart29/ecommerce-product-classifier/actions)
+# 🛒 E-Commerce Product Classifier
+
+**Production-ready ML system for classifying e-commerce products into 19 categories using fine-tuned DistilBERT.**
+
+[![CI/CD Pipeline](https://github.com/Emart29/ecommerce-product-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/Emart29/ecommerce-product-classifier/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3110/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.109.0-009688.svg?style=flat&logo=FastAPI&logoColor=white)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-18.2.0-61DAFB.svg?style=flat&logo=React&logoColor=black)](https://reactjs.org/)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://www.python.org/downloads/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com)
+[![React](https://img.shields.io/badge/React-Vite-61DAFB.svg)](https://vitejs.dev)
 
-A professional, production-grade Machine Learning system for classifying e-commerce products into 19 distinct categories using a fine-tuned **DistilBERT** model. This end-to-end platform integrates model serving, real-time observability, and a modern analytics dashboard.
+[**Live Demo**](#quick-start) · [**API Docs**](http://localhost:8000/docs) · [**LinkedIn**](https://linkedin.com/in/nwangumaemmanuel) · [**Email**](mailto:nwangumaemmanuel29@gmail.com)
 
-## 🔗 Project Links
-- **Repository**: [github.com/Emart29/ecommerce-product-classifier](https://github.com/Emart29/ecommerce-product-classifier)
-- **LinkedIn**: [linkedin.com/in/nwangumaemmanuel](https://www.linkedin.com/in/nwangumaemmanuel)
-- **Email**: [nwangumaemmanuel29@gmail.com](mailto:nwangumaemmanuel29@gmail.com)
+</div>
 
-## 📊 Model Performance
-Fine-tuned on 50k Amazon product samples, the model achieves robust performance across a diverse range of categories.
+---
 
-| Metric | Value |
-| :--- | :--- |
-| **Accuracy** | 68.3% |
-| **F1 Score (Macro)** | 0.641 |
-| **Precision** | 0.643 |
-| **Recall** | 0.683 |
+## Overview
 
-### 🏆 Top Performing Categories
-- **Digital Music**: 97.2% F1
-- **Amazon Fashion**: 85.8% F1
-- **Musical Instruments**: 84.5% F1
-- **Automotive**: 84.1% F1
+This project is an end-to-end, production-grade Machine Learning platform that classifies e-commerce product listings into **19 distinct categories**. It combines a fine-tuned DistilBERT model with a high-performance FastAPI backend, real-time data drift detection via Evidently AI, and an interactive React analytics dashboard — all containerized and deployable out of the box.
 
-## ✨ Key Features
-
-### 🛠️ Backend System (FastAPI)
-- **High-Performance Serving**: Asynchronous API endpoints for single and batch predictions.
-- **Robust Validation**: Strict input/output schema enforcement using Pydantic v2.
-- **Automated Logging**: Comprehensive logging of inference requests, latency, and confidence scores.
-
-### 📈 Monitoring & Observability
-- **Data Drift Detection**: Integrated **Evidently AI** to monitor distribution shifts between training and production data using PSI (Population Stability Index).
-- **Performance Tracking**: Persistent SQLite-based logging of every prediction with rolling metric calculations.
-- **A/B Testing Infrastructure**: Statistical framework (Chi-square) for comparing model versions and verifying improvement significance.
-
-### 💻 Analytics Dashboard (React)
-- **Real-time Visualization**: Dynamic charts for accuracy, confidence trends, and inference latency.
-- **Model Interface**: Interactive playground for testing the model with live inputs.
-- **Health Monitoring**: Visual indicators for data drift status and system health.
-- **Category Insights**: Detailed per-category performance breakdown.
-
-## 🏗️ System Architecture
-```mermaid
+```
 graph TD
     User((User)) -->|HTTP POST| API[FastAPI Backend]
     API -->|Inference| Model[DistilBERT Classifier]
@@ -59,78 +31,188 @@ graph TD
     Monitor -->|Real-time Data| Dashboard
 ```
 
-## 🛠️ Tech Stack
-- **ML/DS**: PyTorch, HuggingFace Transformers, Scikit-learn, Evidently AI, Pandas, NumPy
-- **Backend**: FastAPI, Uvicorn, SQLAlchemy, Pydantic
-- **Frontend**: React (Vite), Tailwind CSS v4, Chart.js, Lucide-Icons
-- **DevOps/Testing**: Docker, Docker Compose, Pytest, GitHub Actions
+---
 
-## 🚀 Quick Start
+## Model Performance
 
-### 📋 Prerequisites
+Fine-tuned on **50,000 Amazon product samples** across 19 categories.
+
+| Metric | Score |
+|---|---|
+| Accuracy | 68.3% |
+| F1 Score (Macro) | 0.641 |
+| Precision | 0.643 |
+| Recall | 0.683 |
+
+**Top-Performing Categories:**
+
+| Category | F1 Score |
+|---|---|
+| 🎵 Digital Music | 97.2% |
+| 👗 Amazon Fashion | 85.8% |
+| 🎸 Musical Instruments | 84.5% |
+| 🚗 Automotive | 84.1% |
+
+---
+
+## Features
+
+### 🛠️ Backend (FastAPI)
+- **High-performance serving** — Asynchronous endpoints for single and batch predictions
+- **Strict validation** — Input/output schema enforcement with Pydantic v2
+- **Automated logging** — Every inference request is logged with latency and confidence score
+
+### 📈 Monitoring & Observability
+- **Data drift detection** — Evidently AI monitors distribution shifts using Population Stability Index (PSI)
+- **Performance tracking** — SQLite-backed persistent logging with rolling metric calculations
+- **A/B testing infrastructure** — Chi-square statistical framework for comparing model versions
+
+### 💻 Analytics Dashboard (React)
+- **Real-time charts** — Accuracy trends, confidence distribution, and inference latency
+- **Model playground** — Interactive interface for live predictions
+- **Health monitoring** — Visual indicators for drift status and system health
+- **Category insights** — Per-category performance breakdown
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
+|---|---|
+| **ML / DS** | PyTorch, HuggingFace Transformers, Scikit-learn, Evidently AI, Pandas, NumPy |
+| **Backend** | FastAPI, Uvicorn, SQLAlchemy, Pydantic v2 |
+| **Frontend** | React (Vite), Tailwind CSS v4, Chart.js, Lucide Icons |
+| **DevOps** | Docker, Docker Compose, Pytest, GitHub Actions |
+
+---
+
+## Quick Start
+
+### Prerequisites
+
 - Python 3.11+
-- Node.js 20+ (for dashboard)
-- Docker (optional)
+- Node.js 20+ (for the dashboard)
+- Docker (optional, for containerized deployment)
 
-### ⚙️ Installation
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/Emart29/ecommerce-product-classifier.git
-   cd ecommerce-product-classifier
-   ```
+### Installation
 
-2. **Setup Python environment**:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # Windows: venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-
-3. **Setup Logic**:
-   ```bash
-   # Initialize data directories
-   mkdir -p data/monitoring/drift_reports
-   ```
-
-### 🖥️ Running the Application
-
-1. **Start the API Server**:
-   ```bash
-   python -m src.api.main
-   ```
-   *The API will be live at `http://localhost:8000`. Explore the Swagger UI at `/docs`.*
-
-2. **Start the React Dashboard**:
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
-   *The dashboard will be live at `http://localhost:5173`.*
-
-### 🧪 Running Tests
+**1. Clone the repository**
 ```bash
-# General tests
+git clone https://github.com/Emart29/ecommerce-product-classifier.git
+cd ecommerce-product-classifier
+```
+
+**2. Set up the Python environment**
+```bash
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+**3. Initialize data directories**
+```bash
+mkdir -p data/monitoring/drift_reports
+```
+
+### Running the Application
+
+**Start the API server**
+```bash
+python -m src.api.main
+```
+The API will be live at `http://localhost:8000`. Swagger UI is available at `/docs`.
+
+**Start the React dashboard**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+The dashboard will be live at `http://localhost:5173`.
+
+### Docker (Optional)
+
+```bash
+docker-compose up --build
+```
+
+---
+
+## Running Tests
+
+```bash
+# Full test suite
 PYTHONPATH=. pytest tests/ -v
 
-# Monitoring specific tests
+# Monitoring-specific tests
 PYTHONPATH=. pytest tests/test_monitoring.py -v
 ```
 
-## 📁 Project Structure
-- `src/`: Core logic (API, monitoring, utilities).
-- `frontend/`: React-based observability dashboard.
-- `models/`: Pre-trained model weights, config, and Model Card.
-- `data/`: Processed training data and monitoring databases.
-- `scripts/`: Development utilities for data generation and evaluation.
-- `tests/`: Comprehensive test suite.
+---
 
-## 🤝 Contributing
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on branch naming, code style, and testing.
+## Project Structure
 
-## 📝 License
-Distributed under the MIT License. See `LICENSE` for more information.
+```
+ecommerce-product-classifier/
+├── src/                    # Core application logic
+│   └── api/                # FastAPI routes, schemas, inference
+├── frontend/               # React analytics dashboard
+├── models/                 # Fine-tuned model weights & config
+├── data/                   # Training data & SQLite monitoring DB
+├── scripts/                # Data generation & evaluation utilities
+├── tests/                  # Pytest test suite
+├── .github/workflows/      # CI/CD pipeline definitions
+├── docker-compose.yml
+├── Dockerfile
+├── params.yaml
+└── requirements.txt
+```
 
 ---
-**Nwanguma Emmanuel**  
-[LinkedIn](https://www.linkedin.com/in/nwangumaemmanuel) | [GitHub](https://github.com/Emart29) | [Email](mailto:nwangumaemmanuel29@gmail.com)
+
+## API Reference
+
+### `POST /predict`
+Classify a single product listing.
+
+```json
+{
+  "title": "Acoustic Guitar Starter Pack with Tuner and Bag"
+}
+```
+
+**Response:**
+```json
+{
+  "category": "Musical Instruments",
+  "confidence": 0.921,
+  "latency_ms": 42.3
+}
+```
+
+### `POST /predict/batch`
+Classify multiple products in a single request. Accepts an array of product objects.
+
+Full interactive documentation is available at `/docs` when the server is running.
+
+---
+
+## Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on branch naming, code style, commit conventions, and the pull request process.
+
+---
+
+## License
+
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+<div align="center">
+
+**Built by [Nwanguma Emmanuel](https://linkedin.com/in/nwangumaemmanuel)**
+
+[LinkedIn](https://linkedin.com/in/nwangumaemmanuel) · [GitHub](https://github.com/Emart29) · [Email](mailto:nwangumaemmanuel29@gmail.com)
+
+</div>
